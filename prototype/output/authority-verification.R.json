@@ -1,0 +1,950 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "cito": "http://purl.org/spar/cito/",
+    "skos": "http://www.w3.org/2004/02/skos/core#"
+  },
+  "@graph": [
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/dikw",
+      "name": "DIKW 模型",
+      "description": "数据→信息→知识→智慧的纵向价值链，信息计量的价值跃迁框架，全书贯穿线索",
+      "additionalType": "信息科学框架",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q2628489"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q2628489"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/power-law",
+      "name": "幂律分布",
+      "description": "P(x)∝x^(-α)，描述非对称结构与马太效应的重尾分布，三大定律的统一框架",
+      "additionalType": "数学分布",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q428971"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q428971"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/data-science",
+      "name": "数据科学",
+      "description": "从多源数据中提取知识与规律的学科，侧重数据分析、建模与预测",
+      "additionalType": "学科概念",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q2374463"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q2374463"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/irm",
+      "name": "信息资源管理（IRM）",
+      "description": "关注信息资源的组织、存储、检索、利用与保护，强调信息的管理属性",
+      "additionalType": "学科概念",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q102314704"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q102314704"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/big-data",
+      "name": "大数据",
+      "description": "高维、异构、海量数据的统称，推动信息计量向数据驱动范式转变",
+      "additionalType": "技术概念",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q858810"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q858810"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/lotka-law",
+      "name": "洛特卡定律",
+      "description": "1926 年洛特卡提出：发表 n 篇论文的作者数 ∝ 1/n^2，平方反比分布",
+      "additionalType": "信息计量定律",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1350547"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q1350547"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/bradford-law",
+      "name": "布拉德福定律",
+      "description": "1934 年布拉德福提出：文献在期刊中集中与离散分布，核心区/中游区/离散区呈 1:k:k^2",
+      "additionalType": "信息计量定律",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q896984"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q896984"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/zipf-law",
+      "name": "齐普夫定律",
+      "description": "1935 年齐普夫提出：词频与排名之积近似常数，f(r)≈C/r^α",
+      "additionalType": "信息计量定律",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q205472"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q205472"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/matthew-effect",
+      "name": "马太效应",
+      "description": "默顿提出：已有优势者更易继续积累优势，即富者愈富的累积优势机制",
+      "additionalType": "科学社会学规律",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1337985"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q1337985"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/goodharts-law",
+      "name": "古德哈特定律",
+      "description": "当测度指标被设为行动目标时，其作为有效指标的可靠性显著降低，直指指标异化",
+      "additionalType": "评价学规律",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q2575082"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q2575082"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/linear-algebra",
+      "name": "线性代数",
+      "description": "构建文本语义表征的基础工具，向量空间与矩阵分解（SVD/QR）的数学根基",
+      "additionalType": "数学分支",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q82571"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q82571"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/probability-theory",
+      "name": "概率论",
+      "description": "不确定性建模与演化预测的方法基础，含贝叶斯推断与随机过程",
+      "additionalType": "数学分支",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q5862903"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q5862903"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/set-theory",
+      "name": "集合论",
+      "description": "知识图谱构建与实体关联逻辑的理论基础，支撑实体消歧与跨库整合",
+      "additionalType": "数学分支",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q12482"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q12482"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/citation-network",
+      "name": "引文网络",
+      "description": "由文献引用关系构成的复杂网络，信息计量关系层的核心对象",
+      "additionalType": "网络概念",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q5122403"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q5122403"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/tidy-data",
+      "name": "整洁数据",
+      "description": "每变量一列、每观测一行、每种观测单位一个表，数据组织的规范化范式",
+      "additionalType": "数据组织原则",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q28456014"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q28456014"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/data-cleaning",
+      "name": "数据清洗",
+      "description": "识别并修正数据错误、缺失与异常，确保一致性、可追溯性的治理工程",
+      "additionalType": "数据处理环节",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1172378"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q1172378"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/data-visualization",
+      "name": "数据可视化",
+      "description": "将数据转化为图形化表示，用视觉编码降低认知负荷、传递洞察",
+      "additionalType": "数据沟通",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q6504956"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q6504956"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/data-quality",
+      "name": "数据质量（DQ）",
+      "description": "数据对特定用途的适配程度，含准确性、完整性、一致性、时效性维度",
+      "additionalType": "数据治理",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1757694"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q1757694"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/data-governance",
+      "name": "数据治理（DG）",
+      "description": "确保数据资产全生命周期有效、安全、合规管理的策略与流程体系",
+      "additionalType": "数据治理",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q872685"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q872685"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/algorithmic-bias",
+      "name": "算法偏见",
+      "description": "模型参数化过程中可能引入的社会偏见，负责任信息计量需警惕的核心风险",
+      "additionalType": "伦理规范",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q45253460"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q45253460"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/indicator-alienation",
+      "name": "指标异化",
+      "description": "测度指标被设为目标后丧失可靠性，导致数据操纵与过度简化",
+      "additionalType": "评价伦理",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q115177388"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q115177388"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/data-lineage",
+      "name": "数据血缘",
+      "description": "追踪数据来源与转换路径的元数据记录，保障可追溯与可复现",
+      "additionalType": "数据治理",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1172162"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q1172162"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/disruptive-innovation",
+      "name": "颠覆型创新",
+      "description": "施引文献主要仅引用焦点文献而较少引用其参考文献，实现范式破坏",
+      "additionalType": "知识演化类型",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1192297"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q1192297"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/competitive-intelligence",
+      "name": "竞争情报",
+      "description": "监测竞争对手技术布局与战略意图，支撑决策的情报活动",
+      "additionalType": "情报分析",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q552515"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q552515"
+      ]
+    },
+    {
+      "@type": [
+        "DefinedTerm"
+      ],
+      "@id": "https://example.org/informetrics/data-dictionary",
+      "name": "数据字典",
+      "description": "规范化描述数据结构与语义的元数据集合，实现跨源实体映射与校准",
+      "additionalType": "数据治理",
+      "x-matonto-role": "theory",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1147639"
+      ],
+      "skos:exactMatch": [
+        "http://www.wikidata.org/entity/Q1147639"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/garfield",
+      "name": "尤金·加菲尔德",
+      "description": "Eugene Garfield (1925-2017)，引文分析之父，1963 年推出 SCI、提出影响因子",
+      "additionalType": "情报学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/79414870",
+        "http://www.wikidata.org/entity/Q2142532"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/price",
+      "name": "德里克·普赖斯",
+      "description": "Derek de Solla Price (1921-1983)，科学计量学奠基人，《小科学，大科学》作者",
+      "additionalType": "科学史学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/52650",
+        "http://www.wikidata.org/entity/Q764747"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/shannon",
+      "name": "克劳德·香农",
+      "description": "Claude Shannon (1916-2001)，信息论之父，1948 年提出信息熵",
+      "additionalType": "数学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/41924253",
+        "http://www.wikidata.org/entity/Q92760"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/lotka",
+      "name": "阿尔弗雷德·洛特卡",
+      "description": "Alfred J. Lotka (1880-1949)，美国统计学家，1926 年提出洛特卡定律",
+      "additionalType": "统计学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/5080800",
+        "http://www.wikidata.org/entity/Q470674"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/bradford",
+      "name": "塞缪尔·布拉德福",
+      "description": "Samuel C. Bradford (1878-1948)，英国文献学家，1934 年提出布拉德福定律",
+      "additionalType": "文献学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/24465948",
+        "http://www.wikidata.org/entity/Q706365"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/zipf",
+      "name": "乔治·齐普夫",
+      "description": "George K. Zipf (1902-1950)，美国语言学家，提出齐普夫定律与最省力原则",
+      "additionalType": "语言学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/79156155",
+        "http://www.wikidata.org/entity/Q548244"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/barabasi",
+      "name": "阿尔伯特-拉斯洛·巴拉巴西",
+      "description": "Albert-László Barabási，无标度网络与偏好依附机制奠基人",
+      "additionalType": "网络科学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/24707196",
+        "http://www.wikidata.org/entity/Q725467"
+      ]
+    },
+    {
+      "@type": [
+        "Person"
+      ],
+      "@id": "https://example.org/informetrics/merton",
+      "name": "罗伯特·默顿",
+      "description": "Robert K. Merton，1968 年提出马太效应/累积优势概念",
+      "additionalType": "社会学家",
+      "x-matonto-role": "person",
+      "sameAs": [
+        "http://viaf.org/viaf/34521128",
+        "http://www.wikidata.org/entity/Q312843"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/r-lang",
+      "name": "R 语言",
+      "description": "统计计算与图形软件环境，信息计量分析的基础工具，贯穿全书",
+      "additionalType": "编程语言",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q206904"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/ggplot2",
+      "name": "ggplot2",
+      "description": "R 语言分层语法绘图包，图形语法核心实现，可视化叙事的基础",
+      "additionalType": "R 工具包",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q326489"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/tidyverse",
+      "name": "Tidyverse",
+      "description": "R 语言协同工具集，以整洁数据与一致 API 简化数据处理流程",
+      "additionalType": "R 工具集",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q60755534"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/dplyr",
+      "name": "dplyr",
+      "description": "R 语言数据操作包，提供 filter/select/mutate/summarise 等动词化函数",
+      "additionalType": "R 工具包",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q104854189"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/api",
+      "name": "应用程序接口（API）",
+      "description": "程序化访问数据源的标准接口，语义一致数据采集的现代化方法",
+      "additionalType": "技术方法",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q165194"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/web-crawler",
+      "name": "网络爬虫",
+      "description": "从网页自动提取数据的程序，将网络资源转化为计量分析数据",
+      "additionalType": "技术方法",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q45842"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/shiny",
+      "name": "Shiny",
+      "description": "R 语言交互式 Web 应用框架，构建响应式数据探索中枢",
+      "additionalType": "R 工具包",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q90803460"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/plotly",
+      "name": "Plotly",
+      "description": "交互式可视化库，为高维异构数据提供动态探索能力",
+      "additionalType": "可视化库",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q17146476"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/rmarkdown",
+      "name": "R Markdown",
+      "description": "代码、结果与叙事整合的文档生成工具，代码即文档范式的核心",
+      "additionalType": "文档工具",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q53086556"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/git",
+      "name": "Git",
+      "description": "分布式版本控制系统，追踪数据转换与代码变更，保障可复现",
+      "additionalType": "版本控制工具",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q186055"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/bibliometrix",
+      "name": "Bibliometrix",
+      "description": "R 语言文献计量分析工具包，支持描述统计/网络/知识结构探测",
+      "additionalType": "R 工具包",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q28404211"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication"
+      ],
+      "@id": "https://example.org/informetrics/igraph",
+      "name": "igraph",
+      "description": "网络分析 R 包，用于关键词共现与引文耦合网络构建",
+      "additionalType": "R 工具包",
+      "x-matonto-role": "tool",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q25052508"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/impact-factor",
+      "name": "影响因子",
+      "description": "加菲尔德 1972 年提出：期刊平均被引水平的衡量指标",
+      "additionalType": "期刊指标",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q5330"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/information-entropy",
+      "name": "信息熵",
+      "description": "香农提出：量化系统有序度与多样性的测度，科学系统健康指标",
+      "additionalType": "信息论指标",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q204570"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/information-entropy",
+      "name": "香农熵",
+      "description": "香农提出：量化系统有序度与多样性的测度，信息熵的同义表述",
+      "additionalType": "信息论指标",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q204570"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/tf-idf",
+      "name": "TF-IDF",
+      "description": "词频-逆文档频率加权，从题录数据提取语义代表性知识项",
+      "additionalType": "文本挖掘指标",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q796584"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/svd",
+      "name": "奇异值分解（SVD）",
+      "description": "矩阵分解技术，将高维稀疏文本数据映射到低维潜在语义空间",
+      "additionalType": "矩阵分解方法",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q420904"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/regression",
+      "name": "回归分析",
+      "description": "IRM 领域证据发现的基石，含线性/逻辑/泊松回归三类模型",
+      "additionalType": "统计建模",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q208042"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/logistic-regression",
+      "name": "逻辑回归",
+      "description": "识别高潜力成果的分类模型，输出类别概率",
+      "additionalType": "统计建模",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1132755"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/decision-tree",
+      "name": "决策树",
+      "description": "基于规则生成的分类算法，实现学科主题自动标注",
+      "additionalType": "机器学习",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q16766476"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/kmeans",
+      "name": "K-means 聚类",
+      "description": "划分学术边界的无监督聚类算法，识别引文网络潜在社群",
+      "additionalType": "机器学习",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q310401"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/association-rules",
+      "name": "关联规则挖掘",
+      "description": "发现文献-关键词共现模式的频繁项集挖掘方法",
+      "additionalType": "机器学习",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q386780"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/machine-learning",
+      "name": "机器学习",
+      "description": "从数据中学习规律的算法范式，驱动高维非线性学术大数据分析",
+      "additionalType": "算法范式",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q2539"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/confusion-matrix",
+      "name": "混淆矩阵",
+      "description": "量化模型分类性能的评估工具，含精确率与召回率",
+      "additionalType": "模型评估",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q2709591"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/hhi",
+      "name": "HHI 指数",
+      "description": "赫芬达尔-赫希曼指数，测度学科分布的丰富度与均衡性",
+      "additionalType": "多样性指标",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q370089"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/s-curve",
+      "name": "技术 S 曲线",
+      "description": "逻辑斯蒂增长模型，研判技术生命周期阶段",
+      "additionalType": "技术预测指标",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1052379"
+      ]
+    },
+    {
+      "@type": [
+        "Dataset"
+      ],
+      "@id": "https://example.org/informetrics/openalex",
+      "name": "OpenAlex",
+      "description": "开放学术文献数据库，覆盖逾 2 亿作品及引文关联，开放科学核心数据源",
+      "additionalType": "学术数据库",
+      "x-matonto-role": "dataset",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q107507571"
+      ]
+    },
+    {
+      "@type": [
+        "Dataset"
+      ],
+      "@id": "https://example.org/informetrics/wos",
+      "name": "Web of Science",
+      "description": "科睿唯安引文数据库，覆盖超大规模学术文献",
+      "additionalType": "引文数据库",
+      "x-matonto-role": "dataset",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1201886"
+      ]
+    },
+    {
+      "@type": [
+        "Dataset"
+      ],
+      "@id": "https://example.org/informetrics/semantic-scholar",
+      "name": "Semantic Scholar",
+      "description": "AI 驱动的开放学术搜索引擎，提供程序化访问的学术元数据",
+      "additionalType": "学术数据库",
+      "x-matonto-role": "dataset",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q22908627"
+      ]
+    },
+    {
+      "@type": [
+        "Dataset"
+      ],
+      "@id": "https://example.org/informetrics/crossref",
+      "name": "Crossref",
+      "description": "DOI 注册机构，提供学术文献元数据的开放接口",
+      "additionalType": "元数据注册机构",
+      "x-matonto-role": "dataset",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q5188229"
+      ]
+    },
+    {
+      "@type": [
+        "Dataset"
+      ],
+      "@id": "https://example.org/informetrics/uspto",
+      "name": "美国专利商标局（USPTO）",
+      "description": "美国专利数据开放平台，专利计量分析的核心数据源",
+      "additionalType": "专利数据库",
+      "x-matonto-role": "dataset",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q1459541"
+      ]
+    },
+    {
+      "@type": [
+        "Dataset"
+      ],
+      "@id": "https://example.org/informetrics/jcr",
+      "name": "JCR",
+      "description": "期刊引证报告，提供期刊影响因子等评价指标",
+      "additionalType": "期刊评价数据库",
+      "x-matonto-role": "dataset",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q2701229"
+      ]
+    },
+    {
+      "@type": [
+        "QuantitativeValue"
+      ],
+      "@id": "https://example.org/informetrics/h-index",
+      "name": "h 指数",
+      "description": "Hirsch 提出：衡量学者产出数量与影响力的复合指标",
+      "additionalType": "学者影响力指标",
+      "x-matonto-role": "metric",
+      "sameAs": [
+        "http://www.wikidata.org/entity/Q310663"
+      ]
+    }
+  ]
+}

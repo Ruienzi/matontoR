@@ -1,0 +1,7 @@
+# 渲染产物
+*.html
+*_files/
+
+# R 包检查/构建产物
+*.Rcheck/
+*.tar.gz

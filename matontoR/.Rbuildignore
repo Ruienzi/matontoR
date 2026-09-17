@@ -1,0 +1,7 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^renv$
+^renv\.lock$
+^\.git$
+^\.github$

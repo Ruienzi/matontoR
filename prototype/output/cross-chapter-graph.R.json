@@ -1,0 +1,1325 @@
+{
+  "total_entities": 81,
+  "annotated_entities": 79,
+  "cross_chapter_count": 7,
+  "single_chapter_count": 72,
+  "unannotated_count": 2,
+  "total_annotations": 90,
+  "cross_chapter": {
+    "DIKW": {
+      "name": "DIKW",
+      "id": "dikw",
+      "label": "DIKW 模型",
+      "role": "theory",
+      "category": "信息科学框架",
+      "design_chapters": [
+        "ch01",
+        "ch06",
+        "ch08",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter01",
+        "chapter02",
+        "chapter08",
+        "chapter09",
+        "chapter12"
+      ],
+      "degree": 5
+    },
+    "ggplot2": {
+      "name": "ggplot2",
+      "id": "ggplot2",
+      "label": "ggplot2",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch02",
+        "ch05",
+        "ch07",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter05",
+        "chapter07",
+        "chapter12"
+      ],
+      "degree": 3
+    },
+    "OpenAlex": {
+      "name": "OpenAlex",
+      "id": "openalex",
+      "label": "OpenAlex",
+      "role": "dataset",
+      "category": "学术数据库",
+      "design_chapters": [
+        "ch04",
+        "ch09",
+        "ch10",
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter04",
+        "chapter09"
+      ],
+      "degree": 2
+    },
+    "混淆矩阵": {
+      "name": "混淆矩阵",
+      "id": "confusion-matrix",
+      "label": "混淆矩阵",
+      "role": "metric",
+      "category": "模型评估",
+      "design_chapters": [
+        "ch06",
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter06",
+        "chapter08"
+      ],
+      "degree": 2
+    },
+    "古德哈特定律": {
+      "name": "古德哈特定律",
+      "id": "goodharts-law",
+      "label": "古德哈特定律",
+      "role": "theory",
+      "category": "评价学规律",
+      "design_chapters": [
+        "ch02",
+        "ch08",
+        "ch10"
+      ],
+      "actual_chapters": [
+        "chapter02",
+        "chapter10"
+      ],
+      "degree": 2
+    },
+    "R Markdown": {
+      "name": "R Markdown",
+      "id": "rmarkdown",
+      "label": "R Markdown",
+      "role": "tool",
+      "category": "文档工具",
+      "design_chapters": [
+        "ch05",
+        "ch07",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter07",
+        "chapter12"
+      ],
+      "degree": 2
+    },
+    "dplyr": {
+      "name": "dplyr",
+      "id": "dplyr",
+      "label": "dplyr",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch05",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter05",
+        "chapter12"
+      ],
+      "degree": 2
+    }
+  },
+  "chapter_entity_count": [5, 18, 8, 10, 7, 6, 6, 7, 6, 5, 5, 7],
+  "role_distribution": {
+    "dataset": 8,
+    "metric": 18,
+    "person": 8,
+    "theory": 32,
+    "tool": 15
+  },
+  "nodes": {
+    "DIKW": {
+      "name": "DIKW",
+      "id": "dikw",
+      "label": "DIKW 模型",
+      "role": "theory",
+      "category": "信息科学框架",
+      "design_chapters": [
+        "ch01",
+        "ch06",
+        "ch08",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter01",
+        "chapter02",
+        "chapter08",
+        "chapter09",
+        "chapter12"
+      ],
+      "degree": 5
+    },
+    "ggplot2": {
+      "name": "ggplot2",
+      "id": "ggplot2",
+      "label": "ggplot2",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch02",
+        "ch05",
+        "ch07",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter05",
+        "chapter07",
+        "chapter12"
+      ],
+      "degree": 3
+    },
+    "OpenAlex": {
+      "name": "OpenAlex",
+      "id": "openalex",
+      "label": "OpenAlex",
+      "role": "dataset",
+      "category": "学术数据库",
+      "design_chapters": [
+        "ch04",
+        "ch09",
+        "ch10",
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter04",
+        "chapter09"
+      ],
+      "degree": 2
+    },
+    "混淆矩阵": {
+      "name": "混淆矩阵",
+      "id": "confusion-matrix",
+      "label": "混淆矩阵",
+      "role": "metric",
+      "category": "模型评估",
+      "design_chapters": [
+        "ch06",
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter06",
+        "chapter08"
+      ],
+      "degree": 2
+    },
+    "古德哈特定律": {
+      "name": "古德哈特定律",
+      "id": "goodharts-law",
+      "label": "古德哈特定律",
+      "role": "theory",
+      "category": "评价学规律",
+      "design_chapters": [
+        "ch02",
+        "ch08",
+        "ch10"
+      ],
+      "actual_chapters": [
+        "chapter02",
+        "chapter10"
+      ],
+      "degree": 2
+    },
+    "R Markdown": {
+      "name": "R Markdown",
+      "id": "rmarkdown",
+      "label": "R Markdown",
+      "role": "tool",
+      "category": "文档工具",
+      "design_chapters": [
+        "ch05",
+        "ch07",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter07",
+        "chapter12"
+      ],
+      "degree": 2
+    },
+    "dplyr": {
+      "name": "dplyr",
+      "id": "dplyr",
+      "label": "dplyr",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch05",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter05",
+        "chapter12"
+      ],
+      "degree": 2
+    },
+    "Crossref": {
+      "name": "Crossref",
+      "id": "crossref",
+      "label": "Crossref",
+      "role": "dataset",
+      "category": "元数据注册机构",
+      "design_chapters": [
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "ESI": {
+      "name": "ESI",
+      "id": "esi",
+      "label": "基本科学指标（ESI）",
+      "role": "dataset",
+      "category": "学科评价数据库",
+      "design_chapters": [
+        "ch04",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter12"
+      ],
+      "degree": 1
+    },
+    "JCR": {
+      "name": "JCR",
+      "id": "jcr",
+      "label": "JCR",
+      "role": "dataset",
+      "category": "期刊评价数据库",
+      "design_chapters": [
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "PatentsView": {
+      "name": "PatentsView",
+      "id": "patentsview",
+      "label": "PatentsView",
+      "role": "dataset",
+      "category": "专利数据库",
+      "design_chapters": [
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter11"
+      ],
+      "degree": 1
+    },
+    "Semantic Scholar": {
+      "name": "Semantic Scholar",
+      "id": "semantic-scholar",
+      "label": "Semantic Scholar",
+      "role": "dataset",
+      "category": "学术数据库",
+      "design_chapters": [
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "USPTO": {
+      "name": "USPTO",
+      "id": "uspto",
+      "label": "美国专利商标局（USPTO）",
+      "role": "dataset",
+      "category": "专利数据库",
+      "design_chapters": [
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter11"
+      ],
+      "degree": 1
+    },
+    "Web of Science": {
+      "name": "Web of Science",
+      "id": "wos",
+      "label": "Web of Science",
+      "role": "dataset",
+      "category": "引文数据库",
+      "design_chapters": [
+        "ch04",
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "ECQ": {
+      "name": "ECQ",
+      "id": "ecq-model",
+      "label": "ECQ 模型",
+      "role": "metric",
+      "category": "分析模型",
+      "design_chapters": [
+        "ch10"
+      ],
+      "actual_chapters": [
+        "chapter10"
+      ],
+      "degree": 1
+    },
+    "HHI 指数": {
+      "name": "HHI 指数",
+      "id": "hhi",
+      "label": "HHI 指数",
+      "role": "metric",
+      "category": "多样性指标",
+      "design_chapters": [
+        "ch10"
+      ],
+      "actual_chapters": [
+        "chapter10"
+      ],
+      "degree": 1
+    },
+    "K-means 聚类": {
+      "name": "K-means 聚类",
+      "id": "kmeans",
+      "label": "K-means 聚类",
+      "role": "metric",
+      "category": "机器学习",
+      "design_chapters": [
+        "ch06"
+      ],
+      "actual_chapters": [
+        "chapter06"
+      ],
+      "degree": 1
+    },
+    "S 曲线": {
+      "name": "S 曲线",
+      "id": "s-curve",
+      "label": "技术 S 曲线",
+      "role": "metric",
+      "category": "技术预测指标",
+      "design_chapters": [
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter11"
+      ],
+      "degree": 1
+    },
+    "TF-IDF": {
+      "name": "TF-IDF",
+      "id": "tf-idf",
+      "label": "TF-IDF",
+      "role": "metric",
+      "category": "文本挖掘指标",
+      "design_chapters": [
+        "ch03",
+        "ch09"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "h 指数": {
+      "name": "h 指数",
+      "id": "h-index",
+      "label": "h 指数",
+      "role": "metric",
+      "category": "学者影响力指标",
+      "design_chapters": [
+        "ch02",
+        "ch09"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "信息熵": {
+      "name": "信息熵",
+      "id": "information-entropy",
+      "label": "信息熵",
+      "role": "metric",
+      "category": "信息论指标",
+      "design_chapters": [
+        "ch03",
+        "ch10"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "关联规则挖掘": {
+      "name": "关联规则挖掘",
+      "id": "association-rules",
+      "label": "关联规则挖掘",
+      "role": "metric",
+      "category": "机器学习",
+      "design_chapters": [
+        "ch06"
+      ],
+      "actual_chapters": [
+        "chapter06"
+      ],
+      "degree": 1
+    },
+    "决策树": {
+      "name": "决策树",
+      "id": "decision-tree",
+      "label": "决策树",
+      "role": "metric",
+      "category": "机器学习",
+      "design_chapters": [
+        "ch06"
+      ],
+      "actual_chapters": [
+        "chapter06"
+      ],
+      "degree": 1
+    },
+    "回归分析": {
+      "name": "回归分析",
+      "id": "regression",
+      "label": "回归分析",
+      "role": "metric",
+      "category": "统计建模",
+      "design_chapters": [
+        "ch06"
+      ],
+      "actual_chapters": [
+        "chapter06"
+      ],
+      "degree": 1
+    },
+    "奇异值分解": {
+      "name": "奇异值分解",
+      "id": "svd",
+      "label": "奇异值分解（SVD）",
+      "role": "metric",
+      "category": "矩阵分解方法",
+      "design_chapters": [
+        "ch03"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "影响因子": {
+      "name": "影响因子",
+      "id": "impact-factor",
+      "label": "影响因子",
+      "role": "metric",
+      "category": "期刊指标",
+      "design_chapters": [
+        "ch02",
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "机器学习": {
+      "name": "机器学习",
+      "id": "machine-learning",
+      "label": "机器学习",
+      "role": "metric",
+      "category": "算法范式",
+      "design_chapters": [
+        "ch01",
+        "ch06"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "逻辑回归": {
+      "name": "逻辑回归",
+      "id": "logistic-regression",
+      "label": "逻辑回归",
+      "role": "metric",
+      "category": "统计建模",
+      "design_chapters": [
+        "ch06"
+      ],
+      "actual_chapters": [
+        "chapter06"
+      ],
+      "degree": 1
+    },
+    "香农熵": {
+      "name": "香农熵",
+      "id": "information-entropy",
+      "label": "香农熵",
+      "role": "metric",
+      "category": "信息论指标",
+      "design_chapters": [
+        "ch10"
+      ],
+      "actual_chapters": [
+        "chapter10"
+      ],
+      "degree": 1
+    },
+    "加菲尔德": {
+      "name": "加菲尔德",
+      "id": "garfield",
+      "label": "尤金·加菲尔德",
+      "role": "person",
+      "category": "情报学家",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "巴拉巴西": {
+      "name": "巴拉巴西",
+      "id": "barabasi",
+      "label": "阿尔伯特-拉斯洛·巴拉巴西",
+      "role": "person",
+      "category": "网络科学家",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "布拉德福": {
+      "name": "布拉德福",
+      "id": "bradford",
+      "label": "塞缪尔·布拉德福",
+      "role": "person",
+      "category": "文献学家",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "普赖斯": {
+      "name": "普赖斯",
+      "id": "price",
+      "label": "德里克·普赖斯",
+      "role": "person",
+      "category": "科学史学家",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "洛特卡": {
+      "name": "洛特卡",
+      "id": "lotka",
+      "label": "阿尔弗雷德·洛特卡",
+      "role": "person",
+      "category": "统计学家",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "香农": {
+      "name": "香农",
+      "id": "shannon",
+      "label": "克劳德·香农",
+      "role": "person",
+      "category": "数学家",
+      "design_chapters": [
+        "ch03"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "默顿": {
+      "name": "默顿",
+      "id": "merton",
+      "label": "罗伯特·默顿",
+      "role": "person",
+      "category": "社会学家",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "齐普夫": {
+      "name": "齐普夫",
+      "id": "zipf",
+      "label": "乔治·齐普夫",
+      "role": "person",
+      "category": "语言学家",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "GIGO": {
+      "name": "GIGO",
+      "id": "gigo",
+      "label": "GIGO 原则",
+      "role": "theory",
+      "category": "数据质量原则",
+      "design_chapters": [
+        "ch05"
+      ],
+      "actual_chapters": [
+        "chapter05"
+      ],
+      "degree": 1
+    },
+    "信息资源管理": {
+      "name": "信息资源管理",
+      "id": "irm",
+      "label": "信息资源管理（IRM）",
+      "role": "theory",
+      "category": "学科概念",
+      "design_chapters": [
+        "ch01"
+      ],
+      "actual_chapters": [
+        "chapter01"
+      ],
+      "degree": 1
+    },
+    "声望权重": {
+      "name": "声望权重",
+      "id": "prestige-weight",
+      "label": "声望权重",
+      "role": "theory",
+      "category": "演化测度概念",
+      "design_chapters": [
+        "ch09"
+      ],
+      "actual_chapters": [
+        "chapter09"
+      ],
+      "degree": 1
+    },
+    "大数据": {
+      "name": "大数据",
+      "id": "big-data",
+      "label": "大数据",
+      "role": "theory",
+      "category": "技术概念",
+      "design_chapters": [
+        "ch01"
+      ],
+      "actual_chapters": [
+        "chapter01"
+      ],
+      "degree": 1
+    },
+    "学科结构": {
+      "name": "学科结构",
+      "id": "discipline-structure",
+      "label": "学科结构",
+      "role": "theory",
+      "category": "学科分析",
+      "design_chapters": [
+        "ch10"
+      ],
+      "actual_chapters": [
+        "chapter10"
+      ],
+      "degree": 1
+    },
+    "巩固型创新": {
+      "name": "巩固型创新",
+      "id": "consolidating-innovation",
+      "label": "巩固型创新",
+      "role": "theory",
+      "category": "知识演化类型",
+      "design_chapters": [
+        "ch09"
+      ],
+      "actual_chapters": [
+        "chapter09"
+      ],
+      "degree": 1
+    },
+    "布拉德福定律": {
+      "name": "布拉德福定律",
+      "id": "bradford-law",
+      "label": "布拉德福定律",
+      "role": "theory",
+      "category": "信息计量定律",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "幂律分布": {
+      "name": "幂律分布",
+      "id": "power-law",
+      "label": "幂律分布",
+      "role": "theory",
+      "category": "数学分布",
+      "design_chapters": [
+        "ch01",
+        "ch02",
+        "ch09"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "引文网络": {
+      "name": "引文网络",
+      "id": "citation-network",
+      "label": "引文网络",
+      "role": "theory",
+      "category": "网络概念",
+      "design_chapters": [
+        "ch04",
+        "ch06",
+        "ch09",
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter09"
+      ],
+      "degree": 1
+    },
+    "技术轨迹": {
+      "name": "技术轨迹",
+      "id": "technology-trajectory",
+      "label": "技术轨迹",
+      "role": "theory",
+      "category": "技术分析",
+      "design_chapters": [
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter11"
+      ],
+      "degree": 1
+    },
+    "指标异化": {
+      "name": "指标异化",
+      "id": "indicator-alienation",
+      "label": "指标异化",
+      "role": "theory",
+      "category": "评价伦理",
+      "design_chapters": [
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter08"
+      ],
+      "degree": 1
+    },
+    "数据可视化": {
+      "name": "数据可视化",
+      "id": "data-visualization",
+      "label": "数据可视化",
+      "role": "theory",
+      "category": "数据沟通",
+      "design_chapters": [
+        "ch07"
+      ],
+      "actual_chapters": [
+        "chapter07"
+      ],
+      "degree": 1
+    },
+    "数据字典": {
+      "name": "数据字典",
+      "id": "data-dictionary",
+      "label": "数据字典",
+      "role": "theory",
+      "category": "数据治理",
+      "design_chapters": [
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter12"
+      ],
+      "degree": 1
+    },
+    "数据故事化": {
+      "name": "数据故事化",
+      "id": "data-storytelling",
+      "label": "数据故事化",
+      "role": "theory",
+      "category": "数据沟通",
+      "design_chapters": [
+        "ch07"
+      ],
+      "actual_chapters": [
+        "chapter07"
+      ],
+      "degree": 1
+    },
+    "数据治理": {
+      "name": "数据治理",
+      "id": "data-governance",
+      "label": "数据治理（DG）",
+      "role": "theory",
+      "category": "数据治理",
+      "design_chapters": [
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter08"
+      ],
+      "degree": 1
+    },
+    "数据清洗": {
+      "name": "数据清洗",
+      "id": "data-cleaning",
+      "label": "数据清洗",
+      "role": "theory",
+      "category": "数据处理环节",
+      "design_chapters": [
+        "ch05"
+      ],
+      "actual_chapters": [
+        "chapter05"
+      ],
+      "degree": 1
+    },
+    "数据科学": {
+      "name": "数据科学",
+      "id": "data-science",
+      "label": "数据科学",
+      "role": "theory",
+      "category": "学科概念",
+      "design_chapters": [
+        "ch01"
+      ],
+      "actual_chapters": [
+        "chapter01"
+      ],
+      "degree": 1
+    },
+    "数据血缘": {
+      "name": "数据血缘",
+      "id": "data-lineage",
+      "label": "数据血缘",
+      "role": "theory",
+      "category": "数据治理",
+      "design_chapters": [
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter08"
+      ],
+      "degree": 1
+    },
+    "数据质量": {
+      "name": "数据质量",
+      "id": "data-quality",
+      "label": "数据质量（DQ）",
+      "role": "theory",
+      "category": "数据治理",
+      "design_chapters": [
+        "ch05",
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter08"
+      ],
+      "degree": 1
+    },
+    "整洁数据": {
+      "name": "整洁数据",
+      "id": "tidy-data",
+      "label": "整洁数据",
+      "role": "theory",
+      "category": "数据组织原则",
+      "design_chapters": [
+        "ch04",
+        "ch05"
+      ],
+      "actual_chapters": [
+        "chapter05"
+      ],
+      "degree": 1
+    },
+    "概率论": {
+      "name": "概率论",
+      "id": "probability-theory",
+      "label": "概率论",
+      "role": "theory",
+      "category": "数学分支",
+      "design_chapters": [
+        "ch03"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "洛特卡定律": {
+      "name": "洛特卡定律",
+      "id": "lotka-law",
+      "label": "洛特卡定律",
+      "role": "theory",
+      "category": "信息计量定律",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "竞争情报": {
+      "name": "竞争情报",
+      "id": "competitive-intelligence",
+      "label": "竞争情报",
+      "role": "theory",
+      "category": "情报分析",
+      "design_chapters": [
+        "ch11"
+      ],
+      "actual_chapters": [
+        "chapter11"
+      ],
+      "degree": 1
+    },
+    "算法偏见": {
+      "name": "算法偏见",
+      "id": "algorithmic-bias",
+      "label": "算法偏见",
+      "role": "theory",
+      "category": "伦理规范",
+      "design_chapters": [
+        "ch01",
+        "ch08"
+      ],
+      "actual_chapters": [
+        "chapter01"
+      ],
+      "degree": 1
+    },
+    "线性代数": {
+      "name": "线性代数",
+      "id": "linear-algebra",
+      "label": "线性代数",
+      "role": "theory",
+      "category": "数学分支",
+      "design_chapters": [
+        "ch03"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "长尾效应": {
+      "name": "长尾效应",
+      "id": "long-tail",
+      "label": "长尾效应",
+      "role": "theory",
+      "category": "信息分布特征",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "集合论": {
+      "name": "集合论",
+      "id": "set-theory",
+      "label": "集合论",
+      "role": "theory",
+      "category": "数学分支",
+      "design_chapters": [
+        "ch03"
+      ],
+      "actual_chapters": [
+        "chapter03"
+      ],
+      "degree": 1
+    },
+    "颠覆型创新": {
+      "name": "颠覆型创新",
+      "id": "disruptive-innovation",
+      "label": "颠覆型创新",
+      "role": "theory",
+      "category": "知识演化类型",
+      "design_chapters": [
+        "ch09"
+      ],
+      "actual_chapters": [
+        "chapter09"
+      ],
+      "degree": 1
+    },
+    "马太效应": {
+      "name": "马太效应",
+      "id": "matthew-effect",
+      "label": "马太效应",
+      "role": "theory",
+      "category": "科学社会学规律",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "齐普夫定律": {
+      "name": "齐普夫定律",
+      "id": "zipf-law",
+      "label": "齐普夫定律",
+      "role": "theory",
+      "category": "信息计量定律",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "Bibliometrix": {
+      "name": "Bibliometrix",
+      "id": "bibliometrix",
+      "label": "Bibliometrix",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "Git": {
+      "name": "Git",
+      "id": "git",
+      "label": "Git",
+      "role": "tool",
+      "category": "版本控制工具",
+      "design_chapters": [
+        "ch08",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter08"
+      ],
+      "degree": 1
+    },
+    "Plotly": {
+      "name": "Plotly",
+      "id": "plotly",
+      "label": "Plotly",
+      "role": "tool",
+      "category": "可视化库",
+      "design_chapters": [
+        "ch07"
+      ],
+      "actual_chapters": [
+        "chapter07"
+      ],
+      "degree": 1
+    },
+    "R 语言": {
+      "name": "R 语言",
+      "id": "r-lang",
+      "label": "R 语言",
+      "role": "tool",
+      "category": "编程语言",
+      "design_chapters": [
+        "ch01",
+        "ch02",
+        "ch04",
+        "ch05",
+        "ch09",
+        "ch10",
+        "ch11",
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter05"
+      ],
+      "degree": 1
+    },
+    "Shiny": {
+      "name": "Shiny",
+      "id": "shiny",
+      "label": "Shiny",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch07"
+      ],
+      "actual_chapters": [
+        "chapter07"
+      ],
+      "degree": 1
+    },
+    "Tidyverse": {
+      "name": "Tidyverse",
+      "id": "tidyverse",
+      "label": "Tidyverse",
+      "role": "tool",
+      "category": "R 工具集",
+      "design_chapters": [
+        "ch05"
+      ],
+      "actual_chapters": [
+        "chapter05"
+      ],
+      "degree": 1
+    },
+    "flextable": {
+      "name": "flextable",
+      "id": "flextable",
+      "label": "flextable",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch12"
+      ],
+      "actual_chapters": [
+        "chapter12"
+      ],
+      "degree": 1
+    },
+    "igraph": {
+      "name": "igraph",
+      "id": "igraph",
+      "label": "igraph",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch02"
+      ],
+      "actual_chapters": [
+        "chapter02"
+      ],
+      "degree": 1
+    },
+    "openalexR": {
+      "name": "openalexR",
+      "id": "openalexr",
+      "label": "openalexR",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "rvest": {
+      "name": "rvest",
+      "id": "rvest",
+      "label": "rvest",
+      "role": "tool",
+      "category": "R 工具包",
+      "design_chapters": [
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "应用程序接口": {
+      "name": "应用程序接口",
+      "id": "api",
+      "label": "应用程序接口（API）",
+      "role": "tool",
+      "category": "技术方法",
+      "design_chapters": [
+        "ch01",
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "网络爬虫": {
+      "name": "网络爬虫",
+      "id": "web-crawler",
+      "label": "网络爬虫",
+      "role": "tool",
+      "category": "技术方法",
+      "design_chapters": [
+        "ch01",
+        "ch04"
+      ],
+      "actual_chapters": [
+        "chapter04"
+      ],
+      "degree": 1
+    },
+    "CD指数": {
+      "name": "CD指数",
+      "id": "cd-index",
+      "label": "CD 指数",
+      "role": "metric",
+      "category": "演化测度指标",
+      "design_chapters": [
+        "ch09"
+      ],
+      "actual_chapters": [],
+      "degree": 0
+    },
+    "mCD_h": {
+      "name": "mCD_h",
+      "id": "mcdh",
+      "label": "修正 mCD 指数",
+      "role": "metric",
+      "category": "演化测度指标",
+      "design_chapters": [
+        "ch09"
+      ],
+      "actual_chapters": [],
+      "degree": 0
+    }
+  }
+}

@@ -1,0 +1,38 @@
+Package: matontoR
+Title: Semantic Annotation and Evaluation for Quarto Documents
+Version: 0.1.0
+Authors@R: 
+    person("Run", "Yuan", email = "yrun@ujs.edu.cn", role = c("aut", "cre"))
+Description: Author-side and evaluation-side tooling for source-level
+    document semanticization. matontoR helps authors insert 'mat' shortcodes
+    into Quarto documents, build cross-chapter knowledge graphs, link entities
+    to authoritative URIs (Wikidata / VIAF), and quantify the semanticization
+    gain (E1 / E2 / E3) as a reproducible research instrument. It complements
+    the rendering-side Lua filter 'matonto' and shares the same
+    'ontology-index.json'. Developed in the tidyverse style as a research
+    (not production) tool.
+License: GPL-3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0
+Config/testthat/edition: 3
+Imports: 
+    cli,
+    dplyr,
+    httr2,
+    jsonlite,
+    purrr,
+    readr,
+    rlang,
+    stringr,
+    tibble,
+    tidyr,
+    tinkr,
+    xml2
+Suggests: 
+    bibliometrix,
+    jsonld,
+    knitr,
+    rdflib,
+    renv,
+    testthat
