@@ -70,7 +70,7 @@ e <- evaluate("chapters/", "ontology-index.json", backup_dir = "backup/")
 | `man/` | roxygen 生成的函数文档 |
 | `vignettes/` | 教学 vignette（Python→R 对照 + E1/E2/E3 走查） |
 | `tests/` | testthat 测试（56 项） |
-| `inst/extdata/` | 随包分发的 Lua filter（计划中） |
+| `inst/extdata/` | 随包分发的 Lua filter（`mat.lua` / `cite.lua` / `ontology.lua`） |
 
 ## 许可证
 

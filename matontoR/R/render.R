@@ -13,7 +13,18 @@
 #' @return 渲染返回值（不可见）。
 #' @export
 render_semantics <- function(project_dir, ...) {
-  cli::cli_abort("Not implemented yet (planned for the M4 milestone).")
+  stopifnot(dir.exists(project_dir))
+
+  quarto_bin <- Sys.which("quarto")
+  if (!nzchar(quarto_bin)) quarto_bin <- Sys.getenv("QUARTO_PATH")
+  if (!nzchar(quarto_bin)) {
+    cli::cli_abort("Quarto executable not found. Set QUARTO_PATH or add Quarto to PATH.")
+  }
+
+  args <- c("render", project_dir, as.character(unlist(list(...))))
+  cli::cli_alert_info("Running: quarto {paste(args[-1], collapse = ' ')}")
+  status <- system2(quarto_bin, args, stdout = TRUE, stderr = TRUE)
+  invisible(status)
 }
 
 #' 把随包的 Lua filter 装进项目 _extensions/
@@ -26,5 +37,19 @@ render_semantics <- function(project_dir, ...) {
 #' @return 不可见返回安装路径。
 #' @export
 use_matonto_filter <- function(project_dir) {
-  cli::cli_abort("Not implemented yet (planned for the M4 milestone).")
+  stopifnot(dir.exists(project_dir))
+
+  src <- system.file("extdata", "matonto", package = "matontoR")
+  if (!nzchar(src)) {
+    cli::cli_abort("matonto filter not bundled (inst/extdata/matonto missing).")
+  }
+
+  dest <- file.path(project_dir, "_extensions", "matonto")
+  dir.create(dest, showWarnings = FALSE, recursive = TRUE)
+  files <- list.files(src, full.names = TRUE)
+  copied <- file.copy(files, dest, overwrite = TRUE)
+
+  cli::cli_alert_success("matonto filter installed to {dest}")
+  cli::cli_alert_info("Add 'filters: - matonto' under format.html in your _quarto.yml.")
+  invisible(dest)
 }

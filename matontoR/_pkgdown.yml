@@ -22,7 +22,7 @@ reference:
       - verify
       - evaluate
   - title: "辅助与集成"
-    desc: "补标、R 块开关、渲染集成（部分尚为计划中）"
+    desc: "补标、R 块开关、渲染集成"
     contents:
       - find_unannotated
       - annotate_missing

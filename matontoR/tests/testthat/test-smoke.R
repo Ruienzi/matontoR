@@ -11,11 +11,10 @@ test_that("包可加载，13 个导出函数全部存在", {
   expect_true(all(expected %in% exports))
 })
 
-test_that("stub 函数调用时给出「尚未实现」提示", {
-  expect_error(
-    find_unannotated("index.json", "chapters"),
-    "Not implemented yet"
-  )
+test_that("导出函数已实现（无 stub 残留，参数校验生效）", {
+  # 无效参数应触发参数校验，而非 "Not implemented"
+  expect_error(find_unannotated("index.json", "chapters"), "file.exists")
+  expect_error(render_semantics(tempfile()), "dir.exists")
 })
 
 test_that("内部 IO 工具函数（utils）已在 M1 实现", {

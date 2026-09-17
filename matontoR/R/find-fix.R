@@ -13,7 +13,32 @@
 #' @return 一个 [tibble::tibble()]，列出未标注实体的名字与所在索引信息。
 #' @export
 find_unannotated <- function(index_path, chapters_dir) {
-  cli::cli_abort("Not implemented yet (planned for the M2 milestone).")
+  stopifnot(file.exists(index_path), dir.exists(chapters_dir))
+
+  idx <- read_json(index_path)
+  idx_keys <- names(idx$entities)
+
+  files <- sort(list.files(chapters_dir, pattern = "\\.qmd$", full.names = TRUE))
+  annotated <- unique(unlist(lapply(files, function(f) extract_mat(read_text(f))$name)))
+
+  not_annotated <- sort(setdiff(idx_keys, annotated))
+  alias <- sort(setdiff(annotated, idx_keys))
+
+  cli::cli_h2("find_unannotated")
+  cli::cli_alert_info(
+    "index={length(idx_keys)}; annotated={length(annotated)}; unannotated={length(not_annotated)}"
+  )
+  if (length(alias) > 0) {
+    cli::cli_alert_warning("annotated but not in index (alias?): {paste(alias, collapse = ', ')}")
+  }
+
+  out <- tibble::tibble(
+    name  = not_annotated,
+    role  = vapply(not_annotated, function(k) idx$entities[[k]]$role %||% "", character(1)),
+    label = vapply(not_annotated, function(k) idx$entities[[k]]$label %||% "", character(1))
+  )
+  attr(out, "alias") <- alias
+  out
 }
 
 #' 补标缺失实体
@@ -28,7 +53,7 @@ find_unannotated <- function(index_path, chapters_dir) {
 #' @return 不可见返回命中统计。
 #' @export
 annotate_missing <- function(rules, path, dry_run = TRUE) {
-  cli::cli_abort("Not implemented yet (planned for the M2 milestone).")
+  annotate(rules, path, dry_run = dry_run)
 }
 
 #' 为缺 role 的 shortcode 补上 role 参数
@@ -43,5 +68,43 @@ annotate_missing <- function(rules, path, dry_run = TRUE) {
 #' @return 不可见返回修复计数；未匹配的 shortcode 名单打印到控制台。
 #' @export
 fix_roles <- function(path, name2role, dry_run = TRUE) {
-  cli::cli_abort("Not implemented yet (planned for the M2 milestone).")
+  stopifnot(file.exists(path), is.character(name2role), !is.null(names(name2role)))
+
+  txt <- read_text(path)
+
+  fixed <- 0L
+  skip <- 0L
+  notfound <- character(0)
+
+  new_txt <- stringr::str_replace_all(txt, mat_re(), function(matches) {
+    vapply(matches, function(x) {
+      info <- stringr::str_match(x, mat_re())
+      name <- info[1, 2]
+      role_attr <- info[1, 3]
+      correct <- unname(name2role[name])
+      if (length(correct) == 0 || is.na(correct) || correct == "") {
+        notfound <<- c(notfound, name)
+        return(x)
+      }
+      if (!is.na(role_attr) && role_attr != "") {
+        skip <<- skip + 1L
+        return(x)
+      }
+      fixed <<- fixed + 1L
+      sprintf('{{< mat "%s" role="%s" >}}', name, correct)
+    }, character(1))
+  })
+
+  if (!dry_run) {
+    write_text(new_txt, path)
+  }
+
+  cli::cli_alert_info(
+    "fix_roles: {fixed} fixed / {skip} skipped / {length(unique(notfound))} not-in-index{ if (dry_run) ' (dry-run)' else '' }"
+  )
+  if (length(notfound) > 0) {
+    cli::cli_alert_warning("not in index: {paste(unique(notfound), collapse = ', ')}")
+  }
+
+  invisible(list(fixed = fixed, skip = skip, notfound = unique(notfound)))
 }

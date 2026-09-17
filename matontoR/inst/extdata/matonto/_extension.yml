@@ -1,0 +1,11 @@
+title: matonto
+author: 袁润（江苏大学）
+version: 0.3.0
+quarto-required: ">=1.4.0"
+contributes:
+  shortcodes:
+    - mat.lua
+    - cite.lua
+  filters:
+    - at: post-quarto
+      path: ontology.lua

@@ -13,7 +13,24 @@
 #' @return 不可见返回处理计数。
 #' @export
 disable_r_blocks <- function(path, backup_dir, dry_run = TRUE) {
-  cli::cli_abort("Not implemented yet (planned for the M2 milestone).")
+  stopifnot(file.exists(path))
+
+  if (!dry_run) {
+    dir.create(backup_dir, showWarnings = FALSE, recursive = TRUE)
+    file.copy(path, file.path(backup_dir, basename(path)), overwrite = TRUE)
+  }
+
+  txt <- read_text(path)
+  n_before <- stringr::str_count(txt, '(?m)^```\\{r')
+  t2 <- stringr::str_replace_all(txt, '(?m)^```\\{r[^\\n]*', '```')
+  if (!dry_run) {
+    write_text(t2, path)
+  }
+
+  cli::cli_alert_info(
+    "{basename(path)}: r-blocks {n_before} -> 0{ if (dry_run) ' (dry-run)' else ' (backup saved)' }"
+  )
+  invisible(list(r_blocks = n_before))
 }
 
 #' 从备份还原章节（撤销 disable_r_blocks）
@@ -26,5 +43,16 @@ disable_r_blocks <- function(path, backup_dir, dry_run = TRUE) {
 #' @return 不可见返回还原计数。
 #' @export
 restore_chapters <- function(backup_dir, chapters_dir) {
-  cli::cli_abort("Not implemented yet (planned for the M2 milestone).")
+  stopifnot(dir.exists(backup_dir), dir.exists(chapters_dir))
+
+  bkp_files <- sort(list.files(backup_dir, pattern = "\\.qmd$", full.names = TRUE))
+  restored <- 0L
+  for (b in bkp_files) {
+    dest <- file.path(chapters_dir, basename(b))
+    file.copy(b, dest, overwrite = TRUE)
+    restored <- restored + 1L
+  }
+
+  cli::cli_alert_info("{restored} chapters restored from {backup_dir}")
+  invisible(restored)
 }

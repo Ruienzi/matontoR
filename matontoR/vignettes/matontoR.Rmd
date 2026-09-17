@@ -217,17 +217,16 @@ res$miss  # 未命中 0
 | `query_authority()` | 查 Wikidata QID / VIAF（httr2 直封装） | ✅ M3 |
 | `write_sameas()` | 落盘 sameAs 权威 URI | ✅ M3 |
 | `evaluate()` | 量化 E1/E2/E3 语义化增益 | ✅ M3 |
-| `find_unannotated()` | 找「索引有、正文无」的未标实体 | ⚠️ 计划中 |
-| `annotate_missing()` | 补标缺失实体 | ⚠️ 计划中 |
-| `fix_roles()` | 为缺 role 的 shortcode 补 role | ⚠️ 计划中 |
-| `disable_r_blocks()` | 禁用 R 代码块 | ⚠️ 计划中 |
-| `restore_chapters()` | 恢复章节源文件 | ⚠️ 计划中 |
-| `render_semantics()` | 一键渲染出语义层（包装 `quarto render`） | ⚠️ 计划中（M4） |
-| `use_matonto_filter()` | 把随包 Lua filter 装进项目 `_extensions/` | ⚠️ 计划中（M4） |
+| `find_unannotated()` | 找「索引有、正文无」的未标实体 | ✅ M4 |
+| `annotate_missing()` | 补标缺失实体 | ✅ M4 |
+| `fix_roles()` | 为缺 role 的 shortcode 补 role | ✅ M4 |
+| `disable_r_blocks()` | 禁用 R 代码块 | ✅ M4 |
+| `restore_chapters()` | 恢复章节源文件 | ✅ M4 |
+| `render_semantics()` | 一键渲染出语义层（包装 `quarto render`） | ✅ M4 |
+| `use_matonto_filter()` | 把随包 Lua filter 装进项目 `_extensions/` | ✅ M4 |
 
-> ⚠️ 标注「计划中」的函数当前为**占位实现**，调用会抛出
-> `Not implemented yet`。核心流水线（标注 → 建图 → 权威化 → 验证 → 评估）
-> 由前 6 个已实现函数完整覆盖。
+> 13 个导出函数在 M4 已全部实现。核心流水线（标注 → 建图 → 权威化 → 验证 →
+> 评估）由前 6 个函数构成，其余为补标、R 块开关与渲染集成等辅助功能。
 
 ## 6. 与 Python 版对照（结果逐字一致）
 
@@ -248,5 +247,4 @@ matontoR 把「源头语义化」从一次性脚本升格为**可复现的评估
 「项目评估研究」所缺的基础设施。作为研究工具，它的重心落在评估研究的
 可复现性与教学可读性上：`tidyverse` 编码风格 + 文档化 + 测试，正是这两点的落地手段。
 
-下一步（M4）：补齐 `render_semantics()` / `use_matonto_filter()` 的渲染集成，
-生成 pkgdown 文档站，推送 GitHub 并获取 Zenodo DOI，形成「可引用的 v0.1.0」。
+下一步：推送 GitHub（私有仓库），形成「可引用的 v0.1.0」；Zenodo DOI 待转公开后获取。
