@@ -33,6 +33,8 @@ Suggests:
     bibliometrix,
     jsonld,
     knitr,
+    rmarkdown,
     rdflib,
     renv,
     testthat
+VignetteBuilder: knitr

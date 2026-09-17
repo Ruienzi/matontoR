@@ -1,0 +1,33 @@
+title: matontoR
+template:
+  bootstrap: 5
+
+navbar:
+  structure:
+    right: [github]
+  components:
+    github:
+      icon: fa-github
+      href: https://github.com/Ruienzi/matontoR
+      aria-label: GitHub
+
+reference:
+  - title: "核心工作流"
+    desc: "语义化流水线：标注 → 建图 → 权威化 → 验证 → 评估"
+    contents:
+      - annotate
+      - extract_graph
+      - query_authority
+      - write_sameas
+      - verify
+      - evaluate
+  - title: "辅助与集成"
+    desc: "补标、R 块开关、渲染集成（部分尚为计划中）"
+    contents:
+      - find_unannotated
+      - annotate_missing
+      - fix_roles
+      - disable_r_blocks
+      - restore_chapters
+      - render_semantics
+      - use_matonto_filter

@@ -53,7 +53,7 @@
 | **M1 包骨架**（create_package + 空函数 + testthat） | ✅ 完成（2026-09-17：可 install，13 导出函数，测试 3/3 通过） |
 | **M2 核心函数**（annotate / extract_graph / verify） | ✅ 完成（2026-09-17：3 函数 + 31 测试全绿 + 真实教材对齐） |
 | **M3 权威化 + 评估**（httpr2 查 Wikidata + evaluate E1/E2/E3） | ✅ 完成（2026-09-17：query_authority/write_sameas/evaluate 三函数 + 56 测试全绿 + 真实教材逐字对齐；bibliometrix 为条件钩子，未装则优雅跳过） |
-| M4 文档 + 分发（vignette + pkgdown + GitHub + Zenodo DOI） | ⏳ 二期 |
+| M4 文档 + 分发（vignette + pkgdown + GitHub + Zenodo DOI） | 🔄 进行中（vignette ✅ + README ✅ + pkgdown 生成中；GitHub/Zenodo 待确认） |
 | M5 CRAN（可选） | ⏳ 远期 |
 
 ## 五、关键设计决策（摘要，详见设计文档）

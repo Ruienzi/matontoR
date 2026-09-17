@@ -5,3 +5,7 @@
 ^renv\.lock$
 ^\.git$
 ^\.github$
+^vignettes/.*\.html$
+^vignettes/.*\.R$
+^_pkgdown\.yml$
+^docs$

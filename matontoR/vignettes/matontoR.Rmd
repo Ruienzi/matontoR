@@ -1,0 +1,252 @@
+---
+title: "matontoR：语义化工具链的 R 实现"
+author: "袁润（江苏大学科技信息研究所）"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{matontoR：语义化工具链的 R 实现}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+# matontoR：语义化工具链的 R 实现
+
+> **一句话定位：R 包生产语义标注，Lua Filter 消费语义标注**，二者共享同一份
+> `ontology-index.json`，互不覆盖。
+
+matontoR 是「源头语义化」流水线的 **R 实现**，定位为**作者侧 / 评估侧**的研究工具
+（而非生产软件）。它把下面这条流水线打包成可安装、可引用、可复现的 R 包：
+
+```
+插 shortcode → 读标注 → 查 Wikidata → 接权威 URI → 量化评估（E1/E2/E3）
+```
+
+本 vignette 带你走一遍这条流水线，并解释每一步在做什么、为什么这么做。
+
+## 1. 缘起：从 Python 脚本到 R 包
+
+这条流水线最初是 27 个 Python 脚本，用于把自编教材《数据科学与信息计量》
+（12 章）标注成跨章知识图谱、接权威 URI、量化语义化增益。为了给研究生上
+R 语言课，我们先用 **base R** 把它功能对等地重写为 9 个原型脚本
+（`prototype/`），随后按 **tidyverse 风格**提炼为正式 R 包 `matontoR`。
+
+> 教学立意：**同一任务，两种语言，两种表达**。原型脚本保留 base R 写法作对照，
+> 包本体用 tidyverse 写法。
+
+## 2. 安装与加载
+
+```r
+# 从 GitHub 安装（开发版）
+# install.packages("devtools")
+# devtools::install_github("Ruienzi/matontoR")
+
+library(matontoR)
+library(tidyverse)   # vignette 教学环境才整包加载；包内按需 Import
+```
+
+## 3. 核心工作流（五步走）
+
+下面每一步给出真实用法，代码块标注为示例（不在此 vignette 内执行，
+需替换为你的实际语料路径）。语料约定：
+
+- 章节目录：`data-science-informetrics-html/chapters/`（12 章 .qmd）
+- 全书索引：`data-science-informetrics-html/ontology-index.json`（81 实体）
+- 未标注原文备份：`Review/informetrics-semanticization/backup-textbook-20260916/chapters/`
+- 深描索引：`Review/informetrics-semanticization/deep/ontology-index.json`
+
+### 步骤 1 · 标注 `annotate()`
+
+对单个 .qmd 应用一组替换规则，把正文中**首次出现**的实体词包裹为
+`{{< mat "名字" role="角色" >}}` 短码，实现「源头语义化」的稀疏标注。
+
+```r
+# 构造替换规则：old 是待标注原文，new 是替换后的 shortcode
+rules <- tibble::tibble(
+  old = c("香农", "布拉德福定律"),
+  new = c(
+    '{{< mat "香农" role="person" >}}',
+    '{{< mat "布拉德福定律" role="theory" >}}'
+  )
+)
+
+# dry_run = TRUE：只打印命中，不写文件（安全模式）
+annotate(rules, "chapters/chapter02.qmd", dry_run = TRUE)
+
+# 确认无误后真正落盘
+annotate(rules, "chapters/chapter02.qmd", dry_run = FALSE)
+```
+
+关键机制：**只替换首次出现**。同一实体在一章里可能出现多次，但只标注第一次，
+避免标注密度过高。命中情况逐条打印（`[OK]` / `[MISS]`），并统计命中数。
+
+### 步骤 2 · 建图 `extract_graph()`
+
+抽取各章 shortcode，按实体聚合出「实体 → 出现章节」映射，计算跨章度
+（degree），产出跨章知识图谱，揭示哪些实体是全书知识网络的枢纽。
+
+```r
+g <- extract_graph(
+  chapters_dir = "data-science-informetrics-html/chapters/",
+  index_path   = "data-science-informetrics-html/ontology-index.json",
+  out_path     = "cross-chapter-graph.json"   # 可选落盘
+)
+
+g$cross_chapter_count        # 跨章实体数（出现 ≥2 章）
+g$cross_chapter[[1]]         # 最强枢纽（DIKW，跨 5 章）
+g$unannotated_count          # 未标注实体数
+```
+
+### 步骤 3 · 权威化 `query_authority()` + `write_sameas()`
+
+**查询与落盘分离**：`query_authority()` 只读 Wikidata API（`wbsearchentities`
+搜索候选 QID，可选 `wbgetentities` 反向核验并取 VIAF），`write_sameas()` 才把
+结果写回索引的 `sameAs` 字段。
+
+```r
+# 中文实体名 → 英文搜索词
+zh2en <- c("香农" = "Claude Shannon", "洛特卡" = "Alfred Lotka")
+
+# 查候选 QID（limit 用于消歧，fetch_viaf 反向取 VIAF，sleep 是 rate-limit 礼仪）
+res <- query_authority(zh2en, limit = 1, fetch_viaf = TRUE, sleep = 0.25)
+
+# 整理成 write_sameas 需要的 mapping（实体名 → qid / viaf）
+mapping <- list(
+  "香农"   = list(qid = "Q92760", viaf = "61659980"),
+  "洛特卡" = list(qid = "Q92760", viaf = NA)   # 示例，实际 QID 以查询结果为准
+)
+
+# dry_run = TRUE：只打印，不写索引
+write_sameas("data-science-informetrics-html/ontology-index.json", mapping, dry_run = TRUE)
+```
+
+> **纪律**：候选 QID 必须经 `wbgetentities` 反向核验 label/description，**不要凭记忆
+> 填 QID**——原型实测曾把「文莱首都 Q9279」误当「Shannon」，正确是 Q92760。
+
+### 步骤 4 · 验证 `verify()`
+
+不依赖渲染，直接在 R 里复算 Lua filter 的三重校验闸门：`@type` 映射是否正确、
+`role_mismatch` 是否为 0、`unmatched`（shortcode 名与索引 key 对不上）是否为 0，
+并统计 sameAs 权威 URI 覆盖率。
+
+```r
+v <- verify(
+  index_path   = "data-science-informetrics-html/ontology-index.json",
+  chapters_dir = "data-science-informetrics-html/chapters/",
+  out_path     = "jsonld.json"      # 可选：落盘模拟 JSON-LD
+)
+
+v$coverage$with_sameas   # 已接权威 URI 的实体数
+v$mapping$role_mismatch  # 角色不一致清单（应为 0）
+v$mapping$unmatched      # 未匹配清单（应为 0）
+```
+
+### 步骤 5 · 评估 `evaluate()`
+
+量化「语义化前后」的三组增益，作为可复现的评估仪器：
+
+- **E1 检索**：洛特卡定律查准率（同名词歧义）、DIKW 跨章命中、person 类型召回；
+- **E2 关联**：CiTO 引文关系的香农熵（知识关联深度）+ 跨章枢纽；
+- **E3 可信度**：实体接权威 URI 的锚点覆盖（可验证性 / 可追溯性）。
+
+```r
+res <- evaluate(
+  chapters_dir     = "data-science-informetrics-html/chapters/",
+  index_path       = "data-science-informetrics-html/ontology-index.json",
+  backup_dir       = "Review/informetrics-semanticization/backup-textbook-20260916/chapters/",
+  deep_index_path  = "Review/informetrics-semanticization/deep/ontology-index.json",
+  deep_chapters    = c(
+    "Review/informetrics-semanticization/deep/chapter02-annotated.qmd",
+    "Review/informetrics-semanticization/deep/chapter09-annotated.qmd"
+  ),
+  out_path         = "evaluation-data.json"
+)
+
+res$E1_retrieval$taskB_name_ambiguation$plain_precision   # 纯文本查准率（洛特卡 0.207）
+res$E2_association$semantic_citation_network$shannon_entropy  # CiTO 香农熵 1.2425
+res$E3_trustworthiness$after_semanticization$deep_real_uri_entities  # 真实 URI 锚点 7
+```
+
+> `backup_dir` / `deep_index_path` / `deep_chapters` 均可选：缺省时对应「纯文本基线 /
+> 真实 URI / CiTO」对照降级跳过，主体评估仍可运行。
+
+## 4. 迷你可运行示例（`annotate()` 机制）
+
+下面是一个**纯本地**的最小示例，展示 `annotate()` 的「只替换首次出现」机制。
+
+```{r mini-example}
+library(matontoR)
+
+# 构造一个含重复实体的迷你 qmd
+tmp <- tempfile(fileext = ".qmd")
+writeLines(c(
+  "# 迷你示例",
+  "",
+  "香农提出了信息熵理论，香农也被称为信息论之父。",
+  "布拉德福定律描述了核心期刊的分布规律。"
+), tmp)
+
+rules <- tibble::tibble(
+  old = c("香农", "布拉德福定律"),
+  new = c(
+    '{{< mat "香农" role="person" >}}',
+    '{{< mat "布拉德福定律" role="theory" >}}'
+  )
+)
+
+res <- annotate(rules, tmp, dry_run = TRUE)
+res$hit   # 命中 2
+res$miss  # 未命中 0
+```
+
+「香农」在文中出现了两次，但 `annotate()` 只替换第一次——这正是「稀疏标注」：
+同一实体在一章里只标注首现，避免标注密度过高。
+
+## 5. 函数一览（13 个导出函数）
+
+| 函数 | 功能 | 状态 |
+|---|---|---|
+| `annotate()` | 稀疏标注（插 shortcode，只替换首次出现） | ✅ M2 |
+| `extract_graph()` | 构建跨章知识图谱 | ✅ M2 |
+| `verify()` | 模拟 Lua filter 三重校验 | ✅ M2 |
+| `query_authority()` | 查 Wikidata QID / VIAF（httr2 直封装） | ✅ M3 |
+| `write_sameas()` | 落盘 sameAs 权威 URI | ✅ M3 |
+| `evaluate()` | 量化 E1/E2/E3 语义化增益 | ✅ M3 |
+| `find_unannotated()` | 找「索引有、正文无」的未标实体 | ⚠️ 计划中 |
+| `annotate_missing()` | 补标缺失实体 | ⚠️ 计划中 |
+| `fix_roles()` | 为缺 role 的 shortcode 补 role | ⚠️ 计划中 |
+| `disable_r_blocks()` | 禁用 R 代码块 | ⚠️ 计划中 |
+| `restore_chapters()` | 恢复章节源文件 | ⚠️ 计划中 |
+| `render_semantics()` | 一键渲染出语义层（包装 `quarto render`） | ⚠️ 计划中（M4） |
+| `use_matonto_filter()` | 把随包 Lua filter 装进项目 `_extensions/` | ⚠️ 计划中（M4） |
+
+> ⚠️ 标注「计划中」的函数当前为**占位实现**，调用会抛出
+> `Not implemented yet`。核心流水线（标注 → 建图 → 权威化 → 验证 → 评估）
+> 由前 6 个已实现函数完整覆盖。
+
+## 6. 与 Python 版对照（结果逐字一致）
+
+| 指标 | 结果 |
+|---|---|
+| 索引实体总数 | 81 |
+| 已标注实体 / 短码数 | 79 / 90 |
+| 未标注实体 | 2（CD指数、mCD_h，LaTeX 遗留） |
+| sameAs 权威锚定 | 66 / 81（81.5%） |
+| 洛特卡查准率（纯文本 vs 语义） | 0.207 → 1.0 |
+| CiTO 香农熵 | 0 → 1.2425 |
+| 真实 URI 锚点 | 7 |
+| role_mismatch / unmatched | 0 / 0 |
+
+## 7. 结语
+
+matontoR 把「源头语义化」从一次性脚本升格为**可复现的评估仪器**——这是
+「项目评估研究」所缺的基础设施。作为研究工具，它的重心落在评估研究的
+可复现性与教学可读性上：`tidyverse` 编码风格 + 文档化 + 测试，正是这两点的落地手段。
+
+下一步（M4）：补齐 `render_semantics()` / `use_matonto_filter()` 的渲染集成，
+生成 pkgdown 文档站，推送 GitHub 并获取 Zenodo DOI，形成「可引用的 v0.1.0」。
